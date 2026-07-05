@@ -9,9 +9,13 @@ import Image from "next/image";
 const navLinks = [
   { href: "/gallery", label: "Gallery" },
   { href: "/price-list", label: "Prices for services" },
-  { href: "/about", label: "About Us" },
+  { href: "/about", label: "About us" },
   { href: "/contact", label: "Contact" },
 ];
+
+// Desktop nav content height per Figma (logo: y 50 + h 83.8 = bottom 133.8px)
+const DESKTOP_NAV_HEIGHT = 134;
+const MOBILE_NAV_HEIGHT = 72;
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -19,68 +23,57 @@ export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
 
-  useEffect(() => {
-    if (!isHome) return;
-    const handler = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handler);
-    return () => window.removeEventListener("scroll", handler);
-  }, [isHome]);
-
   const showSolidBackground = !isHome || scrolled;
+
+  const floatOverHero = isHome && !showSolidBackground;
 
   return (
     <header
-      className={`absolute top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        !isHome ? "md:rounded-bl-[79px] md:rounded-br-[79px] rounded-bl-[24px] rounded-br-[24px]" : ""
+      className={`relative z-50 w-full transition-all duration-300 ${
+        floatOverHero ? "nav-float" : ""
+      } ${
+        !isHome
+          ? "md:rounded-bl-[79px] md:rounded-br-[79px] rounded-bl-[24px] rounded-br-[24px]"
+          : ""
       }`}
-      style={
-        isHome
-          ? {
-              background: showSolidBackground ? "rgba(30, 12, 6, 0.95)" : "transparent",
-              backdropFilter: showSolidBackground ? "blur(10px)" : "none",
-              paddingBottom: showSolidBackground ? "50px" : "0",
-              borderBottomLeftRadius: "1.5rem",
-              borderBottomRightRadius: "1.5rem",
-            }
-          : {
-              background: "#1E0C06",
-              boxShadow: "0px -8px 52px 0px #EEEEEE2B",
-            }
-      }
+      style={{
+        background: showSolidBackground ? "#1E0C06" : "none",
+        boxShadow: !isHome ? "0px -8px 52px 0px #EEEEEE2B" : undefined,
+        paddingBottom: showSolidBackground ? (isHome ? "50px" : "60px") : "0",
+      }}
     >
+      <style jsx>{`
+        .nav-float {
+          margin-bottom: -${MOBILE_NAV_HEIGHT}px;
+        }
+        @media (min-width: 768px) {
+          .nav-float {
+            margin-bottom: -${DESKTOP_NAV_HEIGHT}px;
+          }
+        }
+      `}</style>
       {/* Desktop content */}
-      <div
-        className="hidden md:flex max-w-7xl mx-auto items-center justify-between px-6 lg:px-[102px]"
-        style={{
-          paddingTop: isHome ? "50px" : "60px",
-          paddingBottom: !isHome ? "60px" : undefined,
-        }}
-      >
-        <Link href="/">
+      <div className="hidden md:flex max-w-[1440px] mx-auto items-start justify-between pl-6 pr-6 lg:pl-[102px] lg:pr-[116px]">
+        <Link href="/" className="mt-[50px] shrink-0 w-[130px] lg:w-[197px]">
           <Image
             src="/icons/logo.svg"
             alt="BioWood Logo"
             width={197}
             height={84}
-            style={{ width: "197px", height: "83.8px" }}
+            className="w-full h-auto"
           />
         </Link>
 
-        <nav
-          className="flex items-center"
-          style={{ width: "605px", height: "24px", gap: "57px" }}
-        >
+        <nav className="flex h-[24px] gap-4 lg:gap-[57px] mt-[73px] shrink-0">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="flex items-center justify-center transition-colors duration-200 whitespace-nowrap"
+              className="flex items-center justify-center transition-colors duration-200 whitespace-nowrap text-sm lg:text-[20px]"
               style={{
-                minWidth: "80px",
                 height: "24px",
                 fontFamily: "Montserrat, sans-serif",
                 fontWeight: 700,
-                fontSize: "20px",
                 lineHeight: "100%",
                 letterSpacing: "0%",
                 color: pathname === link.href ? "#728BAD" : "#F5F5F5",
@@ -132,26 +125,32 @@ export default function Navbar() {
 
       {open && (
         <div
-          className="md:hidden border-t bg-charcoal"
+          className="md:hidden border-t bg-charcoal w-[605px]"
           style={{ borderColor: "rgba(255,255,255,0.08)" }}
         >
-          <nav className="flex flex-col px-6 py-4 gap-4">
+          <nav className="flex flex-col  py-4 gap-[57px]">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm py-2 border-b text-white tracking-wide"
+                className="text-[20px] py-2 border-b text-white tracking-wide"
                 style={{ borderColor: "rgba(255,255,255,0.06)" }}
                 onClick={() => setOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
-            <div className="flex items-center gap-2 pt-2" style={{ color: "#9F8578" }}>
+            <div
+              className="flex items-center gap-2 pt-2"
+              style={{ color: "#9F8578" }}
+            >
               <Phone size={13} style={{ color: "#E1764D" }} />
               <span className="text-xs">+961 70 000 000</span>
             </div>
-            <div className="flex items-center gap-2" style={{ color: "#9F8578" }}>
+            <div
+              className="flex items-center gap-2"
+              style={{ color: "#9F8578" }}
+            >
               <Mail size={13} style={{ color: "#E1764D" }} />
               <span className="text-xs">info@biowood.com</span>
             </div>

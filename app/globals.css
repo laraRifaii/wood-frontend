@@ -62,19 +62,39 @@
   --background: var(--color-charcoal);
   --foreground: var(--color-linen);
 }
-html,
-body {
-  overflow-x: hidden;
+
+* {
+  box-sizing: border-box;
 }
+
 body {
+  position: relative;
+  overflow-x: hidden;
   color: var(--foreground);
   font-family: var(--font-inter);
   font-size: var(--text-body);
   background-color: var(--color-charcoal);
+  z-index: 100;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
   background-image: url("/images/bg-pattern.svg");
   background-repeat: no-repeat;
   background-position: top center;
-  background-size: 100% auto;
+  background-size: cover;
+}
+
+@media (min-width: 1024px) {
+  body::after {
+    background-image: url("/images/bg-pattern-desktop.svg");
+    --bg-pattern-w: min(100vw, 1440px);
+    background-size: var(--bg-pattern-w) calc(var(--bg-pattern-w) * 6861.5 / 1441.5);
+  }
 }
 
 h1,

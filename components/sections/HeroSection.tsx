@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { getImageUrl } from "@/lib/utils";
+import Link from "next/link";
 
 interface HeroProps {
   title?: string;
@@ -40,7 +41,10 @@ export default function HeroSection({
   }, []);
 
   return (
-    <section className="relative w-full overflow-hidden z-0 lg:h-[1080px]" style={{ height: `${536 * mobileScale}px` }}>
+    <section
+      className="relative w-full overflow-hidden  lg:h-[800px] "
+      style={{ height: `${536 * mobileScale}px` }}
+    >
       <style jsx>{`
         @media (min-width: 1024px) {
           section {
@@ -49,41 +53,43 @@ export default function HeroSection({
         }
       `}</style>
 
-      {/* Desktop background — anchored directly to the section (full viewport width),
-          NOT inside the centered 1440px wrapper, so it always touches the left edge
-          and scales proportionally with the viewport instead of leaving gaps. */}
-      <div className="hidden lg:block absolute top-0 left-0 w-[63.0556%] h-[1080px] overflow-hidden">
-        <Image
-          src={getImageUrl(backgroundImage)}
-          alt="Wood background"
-          fill
-          priority
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-slate-dark/60" />
-      </div>
-
-      {/* Desktop right panel — flush with the actual right edge of the screen
-          at any viewport width, including ultra-wide screens beyond 1440px. */}
-      <div className="absolute right-0 top-0 bottom-0 w-[36.9444%] hidden lg:block" />
-
-      {/* Desktop card — kept inside the scaled/centered 1440px wrapper since its
-          measurements are fixed pixel values relative to the 1440px design. */}
+      {/* Desktop background photo + right panel + card all live inside the same
+          scaled/centered 1440px reference box as the card (instead of being
+          sized as a % of the raw viewport). Otherwise, on any viewport wider
+          than 1440px, the mx-auto-centered card drifts out of alignment with
+          the viewport-edge-anchored photo/panel, opening a gap that reveals
+          the body's background pattern between them. */}
       <div
-        className="hidden lg:block absolute inset-0 max-w-[1440px] mx-auto origin-top-left"
+        className="hidden lg:block absolute inset-0 max-w-[1440px] mx-auto origin-top-left "
         style={{ transform: `scale(${scale})` }}
       >
-        <div className="absolute z-10 top-[218px] left-[195px] w-[1245px] h-[714px] shadow-[0px_4px_52px_0px_#F5F5F52B] overflow-hidden rounded-tl-[43px] rounded-bl-[43px]">
-          <div className="absolute inset-0 bg-obsidian" />
+        <div className="absolute top-0 left-0 w-[908px] h-[1080px] overflow-hidden rounded-tl-[11px] rounded-bl-[11px] rounded-tr-[42px] rounded-br-[42px]">
+          <Image
+            src={getImageUrl(backgroundImage)}
+            alt="Wood background"
+            fill
+            priority
+            className="object-cover object-center"
+          />
+          {/* Figma's Rectangle 38: a separate 49%-opacity dark tint layered
+              ON TOP of the (fully opaque) photo — not opacity on the photo
+              itself, which would let the body background show through it. */}
+          <div className="absolute inset-0 bg-[rgba(34,32,33,0.49)]" />
+        </div>
+
+        <div className="absolute right-0 top-0 bottom-0 w-[532px] z-10" />
+
+        <div className="absolute z-10 top-[218px] left-[195px] w-[1245px] h-[714px] shadow-[0px_4px_26px_0px_#F5F5F52B] overflow-hidden rounded-tl-[43px] rounded-bl-[43px]">
+          <div className="absolute inset-0 bg-obsidian " />
           <div className="relative w-full h-full text-white">
-            <div className="font-kyiv uppercase absolute top-[75px] left-[50px] w-[622px] text-[90px] font-medium leading-[115%] tracking-normal text-white">
+            <div className="font-kyiv uppercase absolute top-[75px] left-[50px] w-[622px] text-[90px] font-medium leading-[115%] tracking-[0] text-white">
               {title}
             </div>
-            <div className="absolute top-[418px] left-[62px] w-[333px] font-inter font-normal text-[30px] leading-[130%] tracking-normal text-wood-mist">
+            <div className="absolute top-[418px] left-[62px] max-w-[333px] font-inter font-normal text-[30px] leading-[130%]  tracking-[0] text-wood-mist">
               {subtitle.includes("1700") ? (
                 <>
                   {subtitle.split("1700")[0]}
-                  <span className="font-bold">1700</span>
+                  <div className="font-bold leading-[130%] inline ">1700</div>
                   {subtitle.split("1700")[1]}
                 </>
               ) : (
@@ -93,13 +99,13 @@ export default function HeroSection({
 
             <a
               href={ctaLink}
-              className="absolute top-[554px] left-[50px] w-[225px] h-[58px] rounded-[42px] px-[70px] py-[11px] flex items-center justify-center bg-steel transition-opacity hover:opacity-80"
+              className="absolute  top-[554px] left-[50px] w-[225px] h-[58px] rounded-[42px] px-[70px] py-[11px] flex items-center justify-center bg-steel transition-opacity hover:opacity-80"
             >
               <span className="font-inter font-bold text-[30px] leading-[100%] tracking-normal text-white w-[85px] h-[36px]">
                 {ctaText}
               </span>
             </a>
-            <div className="absolute top-[43px] left-[634px] w-px h-[511px] bg-white/30" />
+            <div className="absolute top-[43px] left-[634px] w-px h-[511px] bg-[#F5F5F5]" />
 
             <div className="absolute top-[43px] left-[925px] w-[205px] h-[205px] rounded-[42px] overflow-hidden">
               <Image
@@ -107,7 +113,7 @@ export default function HeroSection({
                 alt="Wood product 1"
                 width={205}
                 height={205}
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-contain"
               />
             </div>
             <div className="absolute top-[316px] left-[680px] w-[205px] h-[205px] rounded-[42px] overflow-hidden">
@@ -125,7 +131,7 @@ export default function HeroSection({
                 alt="Wood product 3"
                 width={205}
                 height={205}
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-bottom"
               />
             </div>
           </div>
@@ -135,7 +141,11 @@ export default function HeroSection({
       {/* Mobile — fixed 375px reference frame, scaled to fit any screen */}
       <div
         className="lg:hidden absolute top-0 left-1/2 origin-top"
-        style={{ width: "375px", height: "536px", transform: `translateX(-50%) scale(${mobileScale})` }}
+        style={{
+          width: "375px",
+          height: "536px",
+          transform: `translateX(-50%) scale(${mobileScale})`,
+        }}
       >
         <div className="absolute w-[286px] h-[465px] overflow-hidden ">
           <Image
@@ -145,7 +155,6 @@ export default function HeroSection({
             priority
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-slate-dark/60" />
         </div>
 
         <div className="absolute z-10 top-[130px] left-[49px] w-[326px] h-[280px]">
@@ -165,13 +174,14 @@ export default function HeroSection({
                 subtitle
               )}
             </div>
-
-            <a
-              href={ctaLink}
-              className="absolute flex items-center justify-center bg-steel text-white transition-opacity hover:opacity-80 top-[168px] left-[16px] w-[86px] h-[21px] rounded-[42px] pt-[10px] pr-[17px] pb-[10px] pl-[17px] font-inter font-semibold text-xs"
-            >
-              {ctaText}
-            </a>
+            <div className="absolute top-[168px] left-[16px] w-[86px] h-[21px] flex items-center justify-center bg-steel rounded-[42px]">
+              <Link
+                href={ctaLink}
+                className="text-[15px] md:text-[15px] lg:text-[30px] font-bold  whitespace-nowrap py-[10px] px-[17px] lg:py-[11px] lg:px-[70px] text-white transition-opacity hover:opacity-80 font-inter  "
+              >
+                {ctaText}
+              </Link>
+            </div>
           </div>
         </div>
 

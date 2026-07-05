@@ -45,13 +45,13 @@ export default async function HomePage() {
           items={advantages.items}
           cta={advantages.cta}
         />
-        <AboutSection
+        {/* <AboutSection
           brandName={about.brandName}
           description={about.description}
           image1={about.image1}
           image2={about.image2}
           image3={about.image3}
-        />
+        /> */}
         <ContactSection />
       </main>
     );
