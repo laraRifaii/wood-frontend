@@ -22,7 +22,6 @@ export default async function HomePage() {
       getAdvantages(),
     ]);
 
-   
     return (
       <main>
         <HeroSection
@@ -35,9 +34,8 @@ export default async function HomePage() {
           image2={hero.image2}
           image3={hero.image3}
         />
-        <div className="mt-50 md:mt-20">
-          <WoodSection woodTypes={woodTypes} />
-        </div>
+
+        <WoodSection woodTypes={woodTypes} />
 
         <GallerySection images={gallery} />
         <AdvantagesSection
@@ -45,13 +43,13 @@ export default async function HomePage() {
           items={advantages.items}
           cta={advantages.cta}
         />
-        {/* <AboutSection
+        <AboutSection
           brandName={about.brandName}
           description={about.description}
           image1={about.image1}
           image2={about.image2}
           image3={about.image3}
-        /> */}
+        />
         <ContactSection />
       </main>
     );

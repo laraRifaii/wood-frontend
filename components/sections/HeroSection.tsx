@@ -28,12 +28,20 @@ export default function HeroSection({
 }: HeroProps) {
   const [scale, setScale] = useState(1);
   const [mobileScale, setMobileScale] = useState(1);
+  const [sectionHeight, setSectionHeight] = useState(1080);
 
   useEffect(() => {
     const updateScale = () => {
       const width = window.innerWidth;
-      setScale(width >= 1440 ? 1 : Math.max(0.7, width / 1440));
-      setMobileScale(width / 375);
+      if (width >= 1024) {
+        const desktopScale = width >= 1440 ? 1 : Math.max(0.7, width / 1440);
+        setScale(desktopScale);
+        setSectionHeight(1080 * desktopScale);
+      } else {
+        const ms = width / 375;
+        setMobileScale(ms);
+        setSectionHeight(536 * ms);
+      }
     };
     updateScale();
     window.addEventListener("resize", updateScale);
@@ -42,25 +50,11 @@ export default function HeroSection({
 
   return (
     <section
-      className="relative w-full overflow-hidden  lg:h-[800px] "
-      style={{ height: `${536 * mobileScale}px` }}
+      className="relative w-full overflow-hidden  "
+      style={{ height: `${sectionHeight}px` }}
     >
-      <style jsx>{`
-        @media (min-width: 1024px) {
-          section {
-            height: 1080px !important;
-          }
-        }
-      `}</style>
-
-      {/* Desktop background photo + right panel + card all live inside the same
-          scaled/centered 1440px reference box as the card (instead of being
-          sized as a % of the raw viewport). Otherwise, on any viewport wider
-          than 1440px, the mx-auto-centered card drifts out of alignment with
-          the viewport-edge-anchored photo/panel, opening a gap that reveals
-          the body's background pattern between them. */}
       <div
-        className="hidden lg:block absolute inset-0 max-w-[1440px] mx-auto origin-top-left "
+        className="hidden lg:block absolute inset-0 max-w-[1440px] h-[1080px] mx-auto origin-top-left "
         style={{ transform: `scale(${scale})` }}
       >
         <div className="absolute top-0 left-0 w-[908px] h-[1080px] overflow-hidden rounded-tl-[11px] rounded-bl-[11px] rounded-tr-[42px] rounded-br-[42px]">
@@ -71,9 +65,7 @@ export default function HeroSection({
             priority
             className="object-cover object-center"
           />
-          {/* Figma's Rectangle 38: a separate 49%-opacity dark tint layered
-              ON TOP of the (fully opaque) photo — not opacity on the photo
-              itself, which would let the body background show through it. */}
+         
           <div className="absolute inset-0 bg-[rgba(34,32,33,0.49)]" />
         </div>
 
@@ -140,7 +132,7 @@ export default function HeroSection({
 
       {/* Mobile — fixed 375px reference frame, scaled to fit any screen */}
       <div
-        className="lg:hidden absolute top-0 left-1/2 origin-top"
+        className="lg:hidden absolute top-0 left-1/2 origin-top z-10000"
         style={{
           width: "375px",
           height: "536px",
@@ -195,7 +187,8 @@ export default function HeroSection({
           />
         </div>
 
-        <div className="absolute bg-white/30 top-[361px] left-[65px] w-[290px] h-px" />
+
+        <div className="absolute z-20 top-[361px] left-[65px] w-[290px] h-0 border-t border-[#F5F5F5]" />
 
         <div className="absolute overflow-hidden z-20 top-[375px] left-[85px] w-[90px] h-[90px] rounded-[14px]">
           <Image

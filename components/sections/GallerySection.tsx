@@ -30,25 +30,25 @@ export default function GallerySection({ images }: GallerySectionProps) {
   const currentImage = images[current];
 
   return (
-    <section className="overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 py-6">
+    <section className="">
+      <div>
         {/* Single responsive title — no absolute positioning */}
-         <h2 className="font-kyiv uppercase text-white mb-10  md:mx-16 pl-0 md:pl-[126px] text-[30px] md:text-[60px] lg:text-[90px] leading-[133%] tracking-normal">
+        <h2 className="font-kyiv uppercase text-white mb-[46px] lg:mb-[121px] mt-[93px] lg:mt-[258px] ml-[19px] lg:ml-[238px] text-[30px] md:text-[60px] lg:text-[90px] leading-[133%] tracking-normal">
           OUR WORK
         </h2>
 
         {/* Desktop carousel */}
-        <div className="hidden md:flex relative pl-[40px] pr-[94px] items-center">
+        <div className="hidden md:flex relative ml-[14px] lg:ml-[40px] mr-[93.92px] items-center">
           <button
             onClick={prev}
-            className="flex shrink-0 items-center justify-center text-white hover:text-steel transition-colors z-10 w-[100px] h-[100px]"
+            className="flex shrink-0  mr-[22.92px] w-[100px] h-[100px] items-center justify-center text-white hover:text-steel transition-colors z-10 "
             aria-label="Previous"
           >
             <Image
               src="/icons/vector-left.svg"
               alt="prev"
-              width={26}
-              height={25}
+              width={52.08}
+              height={50}
             />
           </button>
 
@@ -68,25 +68,24 @@ export default function GallerySection({ images }: GallerySectionProps) {
 
           <button
             onClick={next}
-            className="flex shrink-0 items-center justify-center text-white hover:text-steel transition-colors z-10 ml-6 w-[52px] h-[50px]"
+            className="flex shrink-0   w-[100px] h-[100px] items-center justify-center text-white hover:text-steel transition-colors z-10 "
             aria-label="Next"
           >
             <Image
               src="/icons/vector-right.svg"
               alt="next"
-              width={26}
-              height={25}
+              width={52.08}
+              height={50}
             />
           </button>
         </div>
-
-        <div className="hidden md:flex items-center justify-center gap-2 mt-8">
+        <div className="hidden md:flex items-center justify-center gap-[9.29px] lg:gap-[18px] mt-[14.9px] lg:mt-[26px]">
           {images.map((_, i) => (
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              className={`w-3 h-3 rounded-full border-2 border-steel transition-colors ${
-                i === current ? "bg-steel" : "bg-transparent"
+              className={`w-[13.42px] h-[13.42px] lg:w-[26px] lg:h-[26px] rounded-full border-[4px] border-[#728BAD] transition-colors ${
+                i === current ? "bg-[#D5DCEE]" : "bg-transparent"
               }`}
               aria-label={`Go to slide ${i + 1}`}
             />

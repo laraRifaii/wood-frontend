@@ -29,7 +29,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`relative z-50 w-full transition-all duration-300 ${
+      className={`relative z-50 w-full transition-all duration-300 z-[20000] ${
         floatOverHero ? "nav-float" : ""
       } ${
         !isHome
@@ -92,7 +92,7 @@ export default function Navbar() {
 
       {/* Mobile content */}
       <div
-        className="md:hidden relative mx-auto flex items-center justify-between px-6"
+        className="md:hidden relative mx-auto flex items-center justify-between px-6 z-[20000]"
         style={{
           width: "100%",
           height: "72px",
