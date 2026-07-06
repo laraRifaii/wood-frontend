@@ -27,15 +27,17 @@ export default function HeroSection({
   image3 = "/images/hero3.jpg",
 }: HeroProps) {
   const [scale, setScale] = useState(1);
+  const [desktopLeft, setDesktopLeft] = useState(0);
   const [mobileScale, setMobileScale] = useState(1);
   const [sectionHeight, setSectionHeight] = useState(1080);
 
   useEffect(() => {
     const updateScale = () => {
       const width = window.innerWidth;
-      if (width >= 1024) {
-        const desktopScale = width >= 1440 ? 1 : Math.max(0.7, width / 1440);
+      if (width >= 768) {
+        const desktopScale = width >= 1440 ? 1 : width / 1440;
         setScale(desktopScale);
+        setDesktopLeft(width >= 1440 ? (width - 1440) / 2 : 0);
         setSectionHeight(1080 * desktopScale);
       } else {
         const ms = width / 375;
@@ -54,8 +56,8 @@ export default function HeroSection({
       style={{ height: `${sectionHeight}px` }}
     >
       <div
-        className="hidden lg:block absolute inset-0 max-w-[1440px] h-[1080px] mx-auto origin-top-left "
-        style={{ transform: `scale(${scale})` }}
+        className="hidden md:block absolute top-0 w-[1440px] h-[1080px] origin-top-left "
+        style={{ left: `${desktopLeft}px`, transform: `scale(${scale})` }}
       >
         <div className="absolute top-0 left-0 w-[908px] h-[1080px] overflow-hidden rounded-tl-[11px] rounded-bl-[11px] rounded-tr-[42px] rounded-br-[42px]">
           <Image
@@ -74,7 +76,7 @@ export default function HeroSection({
         <div className="absolute z-10 top-[218px] left-[195px] w-[1245px] h-[714px] shadow-[0px_4px_26px_0px_#F5F5F52B] overflow-hidden rounded-tl-[43px] rounded-bl-[43px]">
           <div className="absolute inset-0 bg-obsidian " />
           <div className="relative w-full h-full text-white">
-            <div className="font-kyiv uppercase absolute top-[75px] left-[50px] w-[622px] text-[90px] font-medium leading-[115%] tracking-[0] text-white">
+            <div className="font-kyiv uppercase absolute top-[75px] left-[50px] right-0 w-[622px] text-[90px] font-medium leading-[115%] tracking-[0] text-white">
               {title}
             </div>
             <div className="absolute top-[418px] left-[62px] max-w-[333px] font-inter font-normal text-[30px] leading-[130%]  tracking-[0] text-wood-mist">
@@ -132,7 +134,7 @@ export default function HeroSection({
 
       {/* Mobile — fixed 375px reference frame, scaled to fit any screen */}
       <div
-        className="lg:hidden absolute top-0 left-1/2 origin-top z-10000"
+        className="md:hidden absolute top-0 left-1/2 origin-top z-10000"
         style={{
           width: "375px",
           height: "536px",

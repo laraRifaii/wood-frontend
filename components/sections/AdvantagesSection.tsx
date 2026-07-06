@@ -17,7 +17,7 @@ export default function AdvantagesSection({
   return (
     <section>
       <div className="mt-[93px] md:mt-[278px]">
-        <h2 className="font-kyiv uppercase max-w-[305px] mb-[46px] md:mb-[121px] md:max-w-[1040px] ml-[19px] lg:ml-[238px] text-[#F5F5F5] font-medium text-[30px] lg:text-title leading-[133%] tracking-normal ">
+        <h2 className="font-kyiv uppercase max-w-[305px] mb-[46px] md:mb-[121px] md:max-w-[1040px] ml-[19px] lg:ml-[238px] text-[#F5F5F5] font-medium text-body md:text-[60px] lg:text-title leading-[133%] tracking-normal ">
           ADVANTAGES WORKING WITH US
         </h2>
 
@@ -56,29 +56,57 @@ export default function AdvantagesSection({
           </Link>
         </div>
 
-        {/* Desktop — image left, text right */}
-        <div className="hidden md:flex flex-row ml-[101px]  gap-[122px] items-center  ">
-          {image && (
-            <div className="w-[609px] h-[386px] flex-shrink-0 rounded-[42px] overflow-hidden relative">
-              <Image
-                src={getImageUrl(image)}
-                alt="Carpentry work"
-                width={609}
-                height={386}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          )}
-          <ul className="flex flex-col gap-6">
+        {/* Medium — stacked like mobile, centered */}
+        <div className="hidden md:block lg:hidden max-w-[600px] mx-auto px-6">
+          <ul className="flex flex-col gap-5 mb-10">
             {items.map((item, i) => (
               <li
                 key={i}
-                className="font-inter font-medium text-[30px] leading-[139%] tracking-normal text-white"
+                className="text-white text-[22px] text-center font-inter leading-[139%] tracking-normal font-medium"
               >
                 {item.description}
               </li>
             ))}
           </ul>
+
+          {image && (
+            <div className="mx-auto w-full h-[320px] rounded-[28px] overflow-hidden">
+              <Image
+                src={getImageUrl(image)}
+                alt="Carpentry work"
+                width={600}
+                height={320}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Desktop — image left, text right */}
+        <div className="hidden lg:block max-w-[1440px] mx-auto">
+          <div className="flex flex-row ml-[101px] mr-[151px] gap-[122px] items-center">
+            {image && (
+              <div className="w-[609px] h-[386px] flex-shrink-0 rounded-[42px] overflow-hidden relative">
+                <Image
+                  src={getImageUrl(image)}
+                  alt="Carpentry work"
+                  width={609}
+                  height={386}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+            <ul className="flex-1 min-w-0 flex flex-col gap-6">
+              {items.map((item, i) => (
+                <li
+                  key={i}
+                  className="font-inter font-medium text-[30px] leading-[139%] tracking-normal text-white"
+                >
+                  {item.description}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* Desktop CTA */}

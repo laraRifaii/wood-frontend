@@ -15,7 +15,7 @@ const navLinks = [
 
 // Desktop nav content height per Figma (logo: y 50 + h 83.8 = bottom 133.8px)
 const DESKTOP_NAV_HEIGHT = 134;
-const MOBILE_NAV_HEIGHT = 72;
+const MOBILE_NAV_HEIGHT = 103;
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -33,13 +33,13 @@ export default function Navbar() {
         floatOverHero ? "nav-float" : ""
       } ${
         !isHome
-          ? "md:rounded-bl-[79px] md:rounded-br-[79px] rounded-bl-[24px] rounded-br-[24px]"
+          ? "md:rounded-bl-[79px] md:rounded-br-[79px] rounded-bl-[24px] rounded-br-[24px] -mt-5.25 md:mt-0  md:pb-15"
           : ""
       }`}
       style={{
         background: showSolidBackground ? "#1E0C06" : "none",
         boxShadow: !isHome ? "0px -8px 52px 0px #EEEEEE2B" : undefined,
-        paddingBottom: showSolidBackground ? (isHome ? "50px" : "60px") : "0",
+        paddingBottom: isHome ? (showSolidBackground ? "50px" : "0") : undefined,
       }}
     >
       <style jsx>{`
@@ -52,6 +52,7 @@ export default function Navbar() {
           }
         }
       `}</style>
+      
       {/* Desktop content */}
       <div className="hidden md:flex max-w-[1440px] mx-auto items-start justify-between pl-6 pr-6 lg:pl-[102px] lg:pr-[116px]">
         <Link href="/" className="mt-[50px] shrink-0 w-[130px] lg:w-[197px]">
@@ -95,11 +96,11 @@ export default function Navbar() {
         className="md:hidden relative mx-auto flex items-center justify-between px-6 z-[20000]"
         style={{
           width: "100%",
-          height: "72px",
+          height: "103px",
           background: isHome ? "transparent" : undefined,
         }}
       >
-        <Link href="/">
+        <Link href="/" className="mt-[45px] mb-[22px]">
           <Image
             src="/icons/logo.svg"
             alt="BioWood Logo"
@@ -110,7 +111,7 @@ export default function Navbar() {
         </Link>
 
         <button
-          className="flex items-center justify-center"
+          className="flex items-center justify-center mt-[57px] mb-[34px]"
           style={{ width: "23px", height: "23px" }}
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
@@ -125,10 +126,10 @@ export default function Navbar() {
 
       {open && (
         <div
-          className="md:hidden border-t bg-charcoal w-[605px]"
+          className="md:hidden border-t bg-charcoal w-full px-7"
           style={{ borderColor: "rgba(255,255,255,0.08)" }}
         >
-          <nav className="flex flex-col  py-4 gap-[57px]">
+          <nav className="flex flex-col py-4 gap-2">
             {navLinks.map((link) => (
               <Link
                 key={link.href}

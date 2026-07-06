@@ -12,7 +12,7 @@ export default function WoodSection({ woodTypes }: WoodSectionProps) {
   return (
     <section className="overflow-hidden">
       <div className="max-w-[1440px] relative">
-        <h2 className="mt-[83px] md:mt-[266px] text-body lg:text-title text-medium text-[#F5F5F5] leading-normal ml-[19px] lg:ml-[243px] max-w-[240px] md:max-w-[746px] mb-[90px] md:mb-[125px] leading-[133%] ">
+        <h2 className="mt-[83px] md:mt-[266px] text-body md:text-[60px] lg:text-title text-medium text-[#F5F5F5] leading-normal ml-[19px] lg:ml-[243px] max-w-[240px] md:max-w-[746px] mb-[90px] md:mb-[125px] leading-[133%] ">
           THE WOOD WE WORK WITH
         </h2>
 
