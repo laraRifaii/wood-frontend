@@ -57,16 +57,16 @@ export default function HeroSection({
     >
       <div
         className="hidden md:block absolute top-0 w-[1440px] h-[1080px] origin-top-left "
-        style={{ left: `${desktopLeft}px`, transform: `scale(${scale})` }}
+        style={{ left: `78px`, transform: `scale(${scale})` }}
       >
         <div className="absolute top-0 left-0 w-[908px] h-[1080px] overflow-hidden rounded-tl-[11px] rounded-bl-[11px] rounded-tr-[42px] rounded-br-[42px]">
-          <Image
+          {/* <Image
             src={getImageUrl(backgroundImage)}
             alt="Wood background"
             fill
             priority
             className="object-cover object-center"
-          />
+          /> */}
          
           <div className="absolute inset-0 bg-[rgba(34,32,33,0.49)]" />
         </div>
